@@ -7,6 +7,8 @@ const fileSchema = new mongoose.Schema({
     ref: 'User',
     required: true,
   },
-}, { timestamps: true }); // ✅ this line is important
+}, { 
+  timestamps: true // This automatically adds createdAt and updatedAt fields
+}); 
 
 export default mongoose.models.File || mongoose.model('File', fileSchema);

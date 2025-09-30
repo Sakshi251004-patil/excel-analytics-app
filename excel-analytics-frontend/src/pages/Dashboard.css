@@ -1,0 +1,74 @@
+/* Main container for the dashboard */
+.dashboard-container {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  /* New deep space indigo gradient */
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+/* Position the particle canvas in the background */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Glassmorphism card with refined styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05); /* Reduced opacity for a subtler effect */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px); /* Safari support */
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Card content styling */
+.card-icon {
+  font-size: 2.5rem; /* 40px */
+  margin-bottom: 0.75rem; /* 12px */
+  color: #8a74f9; /* A nice accent color */
+  opacity: 0.9;
+}
+
+.card-title {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.card-value {
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+  margin-top: 0.5rem;
+  color: #ffffff;
+}
+
+/* Simple fade-in animation for content */
+.animate-fade-in-slow {
+  animation: fadeInSlow 1.2s ease-out forwards;
+}
+
+@keyframes fadeInSlow {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

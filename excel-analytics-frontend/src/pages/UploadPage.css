@@ -1,0 +1,36 @@
+/* Custom Drag-and-Drop File Input Area */
+.file-drop-zone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #d1d5db; /* text-gray-300 */
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.file-drop-zone:hover,
+.file-drop-zone.drag-over {
+  border-color: #8a74f9; /* Accent color */
+  background-color: rgba(138, 116, 249, 0.1);
+  color: #ffffff;
+}
+
+.file-drop-zone .icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.file-drop-zone:hover .icon {
+  transform: scale(1.1) translateY(-5px);
+}
+
+/* Hide the default file input */
+.file-drop-zone input[type='file'] {
+  display: none;
+}

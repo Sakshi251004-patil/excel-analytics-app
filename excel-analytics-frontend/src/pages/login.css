@@ -1,0 +1,73 @@
+/* src/pages/login.css */
+
+/* --- Container for Animated Background (Blue/Black Plate Theme) --- */
+.login-container {
+  position: relative;
+  overflow: hidden;
+  /* Dark, indigo gradient for the background */
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background-size: 400% 400%;
+  animation: gradientAnimation 25s ease infinite;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Floating Decorative Shapes --- */
+.floating-shape {
+  position: absolute;
+  /* Subtle glass effect for the shapes */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  border-radius: 20%; 
+  animation: float 40s ease-in-out infinite;
+  z-index: 0; 
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+  100% { transform: translateY(0px) rotate(360deg); }
+}
+
+/* --- Login/Register Card (Glassmorphic Container) --- */
+.login-card {
+  /* Glassmorphism styling */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  z-index: 10;
+}
+
+/* --- Input Fields --- */
+.login-input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white; 
+  transition: all 0.3s ease;
+  /* Important: Ensure options in the select field show the dark background */
+}
+
+.login-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.login-input:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  /* Bright purple focus ring */
+  border-color: #8a74f9; 
+  box-shadow: 0 0 0 2px rgba(138, 116, 249, 0.5);
+}
+
+/* --- Submit Button (Base styles for hover effect) --- */
+.login-button {
+  transition: all 0.3s ease;
+}
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+}

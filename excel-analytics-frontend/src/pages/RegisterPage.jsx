@@ -1,7 +1,11 @@
-// src/pages/RegisterPage.jsx
 import { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+// Ensure 'lucide-react' is installed (npm install lucide-react)
+import { User, Mail, Lock, ChevronDown } from 'lucide-react'; 
+
+// Import the shared custom dark-theme CSS file
+import './login.css'; 
 
 function RegisterPage() {
   const navigate = useNavigate();
@@ -29,63 +33,103 @@ function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-white to-purple-200 flex items-center justify-center px-4">
-      <div className="bg-white/80 backdrop-blur-lg shadow-2xl rounded-3xl p-10 w-full max-w-md border border-purple-300">
-        <h2 className="text-4xl font-extrabold text-center text-purple-700 mb-6">
+    // Uses 'login-container' for animated background and dark theme
+    <div className="login-container min-h-screen flex items-center justify-center px-4 text-white">
+      
+      {/* Floating Decorative Shapes for Animation */}
+      <div className="floating-shape" style={{ top: '10%', left: '10%', width: '150px', height: '150px', borderRadius: '50%', animationDuration: '30s' }}></div>
+      <div className="floating-shape" style={{ bottom: '20%', right: '15%', width: '100px', height: '100px', borderRadius: '20%', animationDuration: '35s' }}></div>
+      <div className="floating-shape" style={{ top: '5%', right: '20%', width: '120px', height: '120px', borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%', animationDuration: '45s' }}></div>
+
+
+      {/* Uses 'login-card' for glassmorphism */}
+      <div className="login-card rounded-3xl p-10 w-full max-w-md relative z-20">
+        <h2 className="text-4xl font-extrabold text-center text-white mb-6">
           🎉 Create Your Account
         </h2>
-        <p className="text-center text-gray-600 mb-6">
-          Join <span className="text-purple-500 font-semibold">Excel Analytics</span>
+        <p className="text-center text-gray-300 mb-6">
+          Join <span className="text-purple-400 font-semibold">Excel Analytics</span>
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          <input
-            type="text"
-            name="name"
-            placeholder="Full Name"
-            onChange={handleChange}
-            value={form.name}
-            required
-            className="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
-          />
+          
+          {/* Name Input with Icon */}
+          <div className="relative">
+            <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-purple-400 w-5 h-5" />
+            <input
+              type="text"
+              name="name"
+              placeholder="Full Name"
+              onChange={handleChange}
+              value={form.name}
+              required
+              className="login-input w-full px-4 pl-10 py-3 rounded-lg focus:outline-none"
+            />
+          </div>
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            onChange={handleChange}
-            value={form.email}
-            required
-            className="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
-          />
+          {/* Email Input with Icon */}
+          <div className="relative">
+            <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-purple-400 w-5 h-5" />
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              onChange={handleChange}
+              value={form.email}
+              required
+              className="login-input w-full px-4 pl-10 py-3 rounded-lg focus:outline-none"
+            />
+          </div>
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            onChange={handleChange}
-            value={form.password}
-            required
-            className="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
-          />
+          {/* Password Input with Icon */}
+          <div className="relative">
+            <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-purple-400 w-5 h-5" />
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              onChange={handleChange}
+              value={form.password}
+              required
+              className="login-input w-full px-4 pl-10 py-3 rounded-lg focus:outline-none"
+            />
+          </div>
 
-          <select
-            name="role"
-            value={form.role}
-            onChange={handleChange}
-            className="w-full px-4 py-3 border border-purple-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
-          >
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
+          {/* Role Select with Custom Arrow */}
+          <div className="relative">
+            <select
+              name="role"
+              value={form.role}
+              onChange={handleChange}
+              className="login-input w-full px-4 py-3 rounded-lg focus:outline-none appearance-none pr-10"
+            >
+              <option className="bg-[#24243e] text-white" value="user">User</option>
+              <option className="bg-[#24243e] text-white" value="admin">Admin</option>
+            </select>
+            {/* Custom Arrow Icon */}
+            <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-purple-400 w-5 h-5 pointer-events-none" />
+          </div>
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white py-3 rounded-lg font-semibold text-lg shadow-md transition"
+            // Purple gradient for REGISTER (distinct from Login's blue/cyan)
+            className="w-full bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white py-3 rounded-lg font-semibold text-lg shadow-md transition transform hover:scale-[1.01] login-button"
           >
             ✍️ Register
           </button>
         </form>
+        
+        {/* Navigation to Login Page */}
+        <p className="text-center text-gray-400 mt-6 text-sm">
+            Already have an account? 
+            <button 
+                type="button" 
+                onClick={() => navigate('/login')}
+                className="text-purple-400 hover:text-purple-300 font-medium ml-1 transition"
+            >
+                Login here
+            </button>
+        </p>
       </div>
     </div>
   );
